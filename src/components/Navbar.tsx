@@ -25,15 +25,24 @@ export const Navbar = () => {
             <span className="text-2xl font-bold gradient-text">Misafa Exchange</span>
           </Link>
           
-          {user && (
-            <div className="hidden md:flex items-center gap-6">
-              <Link to="/dashboard" className="text-muted-foreground hover:text-primary transition-colors">Dashboard</Link>
-              <Link to="/wallets" className="text-muted-foreground hover:text-primary transition-colors">Wallets</Link>
-              <Link to="/p2p" className="text-muted-foreground hover:text-primary transition-colors">P2P</Link>
-              <Link to="/investments" className="text-muted-foreground hover:text-primary transition-colors">Invest</Link>
-              <Link to="/gift-cards" className="text-muted-foreground hover:text-primary transition-colors">Gift Cards</Link>
-            </div>
-          )}
+          <div className="hidden md:flex items-center gap-6">
+            {user ? (
+              <>
+                <Link to="/dashboard" className="text-muted-foreground hover:text-primary transition-colors">Dashboard</Link>
+                <Link to="/wallets" className="text-muted-foreground hover:text-primary transition-colors">Wallets</Link>
+                <Link to="/p2p" className="text-muted-foreground hover:text-primary transition-colors">P2P</Link>
+                <Link to="/investments" className="text-muted-foreground hover:text-primary transition-colors">Invest</Link>
+                <Link to="/gift-cards" className="text-muted-foreground hover:text-primary transition-colors">Gift Cards</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="text-muted-foreground hover:text-primary transition-colors">Trade</Link>
+                <Link to="/login" className="text-muted-foreground hover:text-primary transition-colors">P2P</Link>
+                <Link to="/login" className="text-muted-foreground hover:text-primary transition-colors">Invest</Link>
+                <Link to="/login" className="text-muted-foreground hover:text-primary transition-colors">Gift Cards</Link>
+              </>
+            )}
+          </div>
 
           <div className="flex items-center gap-3">
             {user ? (
